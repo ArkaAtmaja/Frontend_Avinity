@@ -14,6 +14,7 @@ export default function Menu() {
   const [harga, setHarga] = useState("");
   const [kategori, setKategori] = useState("");
   const [editId, setEditId] = useState<number | null>(null);
+  const [search, setSearch] = useState("");
 
   const API = "http://127.0.0.1:8000/api/menu";
 
@@ -65,6 +66,20 @@ export default function Menu() {
     getMenus();
   };
 
+  // SEARCH
+  const handleSearch = async (value: string) => {
+    setSearch(value);
+
+    if (value === "") {
+      getMenus(); // kalau kosong balik semua data
+      return;
+    }
+
+    const res = await axios.get(`${API}/search?q=${value}`);
+    setMenus(res.data);
+  };
+
+
   return (
     <div className="p-6">
 
@@ -97,6 +112,13 @@ export default function Menu() {
           className="border p-2 mr-2"
           value={kategori}
           onChange={(e) => setKategori(e.target.value)}
+        />
+        <input
+          type="text"
+          placeholder="Search menu / kategori..."
+          className="border p-2 mb-4 w-1/3"
+          value={search}
+          onChange={(e) => handleSearch(e.target.value)}
         />
 
         <button
